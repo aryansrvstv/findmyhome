@@ -72,6 +72,12 @@ Run the smoke test in a second terminal against your own demo database. It creat
 - Photos are illustrative Unsplash images, not photos of the listed addresses. Local SVG illustrations serve as fallbacks.
 - Search loads the full collection, which is suitable for this small demo. The maximum-rent filter currently treats a negative budget as no matches rather than displaying a validation message.
 
-## Development and AI assistance
+## My contributions
 
-I configured MongoDB Atlas, resolved the database authentication issue and ran the seed script. I used Claude for development guidance. ChatGPT generated the initial implementation and helped with debugging, UI refinements, image fallbacks, validation tests and documentation. It also applied the animation and sample-listing updates through a GitHub pull request and ran the desktop browser checks described above.
+- **Frontend and UI/UX:** I helped shape the browsing experience by keeping the Mocha colour palette and suggesting smoother transitions and subtle hover effects for property cards.
+- **Property selection:** I proposed adding more photo-based listings so visitors could compare a wider range of PGs, hostels and flats. The demo grew from five listings to eleven.
+- **Database setup:** I configured MongoDB Atlas, resolved the database authentication issue and ran the seed script.
+
+## AI assistance
+
+I used Claude for development guidance. ChatGPT generated the initial implementation and helped with debugging, UI refinements, image fallbacks, validation tests and documentation. It also applied the animation and sample-listing updates through a GitHub pull request and ran the desktop browser checks described above.
