@@ -1,0 +1,4 @@
+import Welcome from '@/components/Welcome';
+import Explore from '@/components/Explore';
+import { ArrowDownRight } from 'lucide-react';
+export default function Home() { return <main><Welcome /><section className="wrap hero"><div><p className="eyebrow">01 / Dehradun, Uttarakhand</p><h1>Somewhere<br />to <em>belong.</em></h1><p className="lead">A little closer to your next chapter. Discover PGs, hostels and flats in the city between the hills.</p><a className="button" href="#properties">Find your space <ArrowDownRight size={19}/></a></div><div className="heroart" aria-label="Abstract illustration of homes in the hills" role="img"><div className="sun"/><div className="hill one"/><div className="hill two"/><div className="building"><i /><i /><i /><i /></div><span>30.3165° N / 78.0322° E<br />THE DOON VALLEY</span></div></section><Explore /></main>; }
