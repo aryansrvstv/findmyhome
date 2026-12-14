@@ -1,36 +1,77 @@
-# Find My Home — Mocha Edition
-A fictional Dehradun rental platform for the GharPadharo full-stack internship challenge. Built with Next.js App Router, TypeScript, Tailwind CSS and MongoDB native driver.
+# Find My Home
+
+A Dehradun rental demo for the GharPadharo Full Stack Developer internship assignment. Browse fictional PGs, hostels and flats, or manage the same listings from the owner dashboard.
+
+[Explore rentals](https://findmyhome-theta.vercel.app/#properties) · [Open Owner Studio](https://findmyhome-theta.vercel.app/owner)
+
+**Demo only:** Owner Studio is public. Please use fictional data and edit or delete only your own test listings.
+
+## Try the two views
+
+- **Property seeker:** Search by title or locality, combine property type and maximum monthly rent, or reset all filters. Open a listing to see its photo, rent, amenities and availability.
+- **Demo owner:** Create a temporary listing, change its rent or availability, then refresh the seeker view to see the update. Deleting a listing requires confirmation.
+
+## How it works
+
+The interface uses React, TypeScript, Next.js App Router and Tailwind CSS. Both views use Next.js Route Handlers to access the same MongoDB Atlas collection, `find_my_home.properties`. The browser filters the fetched listings. [Database connection](lib/db.ts) and [server-side validation](lib/property.ts) are separate from the UI.
+
+| Method | Route | Action |
+| --- | --- | --- |
+| GET | `/api/properties` | List all properties |
+| GET | `/api/properties/:id` | Read one property |
+| POST | `/api/properties` | Create a listing |
+| PUT | `/api/properties/:id` | Update a listing |
+| DELETE | `/api/properties/:id` | Delete a listing |
+
+Writes require a title, locality, supported property type, positive rent, amenities array and availability flag. Invalid input returns `400`; missing or invalid property IDs return `404`.
 
 ## Run locally
-Use Node.js 22+ and npm. Run `npm install`, copy `.env.example` to `.env.local`, and set `MONGODB_URI` using your own Atlas database credentials. Never commit this file. Configure Atlas database user and network access. Run `npm run seed` and `npm run dev`. Open http://localhost:3000.
 
-If upgrading the previous edition, keep the existing `.env.local`. The seed script adds missing fictional records and fills empty image fields without overwriting other fields or existing photos. Do not run it against production data.
+Use a recent Node.js 22.x release or newer, npm and a dedicated MongoDB demo database.
 
-## Architecture
-The seeker and owner pages fetch the same MongoDB collection through Next.js route handlers. Search and combined type/budget filtering operate on the fetched listings. `lib/property.ts` validates writes; `lib/db.ts` reuses the database client. The owner dashboard is intentionally public and demo-only.
+1. Clone the repository and install dependencies:
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | /api/properties | List properties |
-| POST | /api/properties | Create property |
-| GET | /api/properties/:id | Read property |
-| PUT | /api/properties/:id | Update property |
-| DELETE | /api/properties/:id | Delete property |
+   ```sh
+   git clone https://github.com/aryansrvstv/findmyhome.git
+   cd findmyhome
+   npm ci
+   ```
 
-## Testing
-- `npm test`: validation unit tests.
-- `npm run typecheck` and `npm run build`: type and production checks.
-- With the dev server running in another terminal, `npm run smoke`: live CRUD and validation smoke test. It creates and deletes a temporary listing. Only run against your own demo database. For deployed testing use `npm run smoke -- https://YOUR-DEPLOYMENT`.
-- Manually verify welcome animation, search by title/locality, combined filters, reset, detail page, delete cancellation, empty/error states, persistence after reload and mobile layout.
+2. Copy [.env.example](.env.example) to `.env.local` unless you already have one. Set `MONGODB_URI` to your Atlas connection string. Configure network access and give the database user read/write access only to `find_my_home`. Never commit credentials.
+3. Load the sample listings and start the app:
 
-## Images
-Seed listings use illustrative Unsplash CDN image URLs, not photographs of the fictional addresses. The URLs could not be fetched or verified in the editing environment. Local original SVG room illustrations are included as fallback. All listing imagery is labeled illustrative. Verify remote photos and their suitability before submission.
+   ```sh
+   npm run seed
+   npm run dev
+   ```
 
-## Deployment
-Push source to GitHub, keeping `.env.local` private. Import the repository in Vercel and set `MONGODB_URI` in environment variables. Configure Atlas access for the deployment and use a database user limited to read/write on `find_my_home`. If broad IP access is necessary for a demo, use strong unique credentials and remove the access rule after evaluation. Deploy, then verify the live URL and API. Submit repository and live demo links.
+4. Open [localhost:3000](http://localhost:3000).
 
-## AI assistance and verification
-ChatGPT generated the initial implementation and assisted with UI, debugging, image fallbacks, code cleanup, validation tests and documentation. The candidate configured Atlas, resolved authentication and demonstrated five listings on the previous local version. The revised version's validation tests and TypeScript syntax parsing were run in the editing environment; dependency installation was blocked, so full build, live CRUD and visual verification remain pending. Update this statement with actual candidate review, changes and test results before submission.
+The [seed script](scripts/seed.mjs) includes 11 fictional listings. It matches by title and locality, inserts missing samples and fills empty sample image fields without replacing existing photos. Run it only against a demo database.
 
-## Known limitations
-Public demo owner dashboard; no authentication, bookings, payments or image uploads. Fictional listings only. Remote photo availability depends on the external CDN. The revised application has not been deployed or tested against a live database in the editing environment.
+**Deployment:** Import the GitHub repository into Vercel, configure `MONGODB_URI` as a server-side environment variable and allow the deployment to reach Atlas. Deployment does not seed the database.
+
+## Verification
+
+Desktop browser checks on the deployed demo covered all 11 listing photos, search, combined filters, reset, empty results, property details and missing listings. The owner form rejected negative rent. A temporary listing was created, updated and checked after a refresh in both views. Deletion was cancelled once, then confirmed. Both views returned to the original 11 listings.
+
+Mobile breakpoints are implemented, but the live layout has not been verified at phone width.
+
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Run property validation tests |
+| `npm run typecheck` | Check TypeScript types |
+| `npm run build` | Build for production |
+| `npm run smoke` | Check API validation and CRUD against the running local server |
+
+Run the smoke test in a second terminal against your own demo database. It creates and deletes a temporary listing.
+
+## Scope and limitations
+
+- The public demo has no authentication or ownership checks. It is not intended for real customer data, bookings or payments.
+- Photos are illustrative Unsplash images, not photos of the listed addresses. Local SVG illustrations serve as fallbacks.
+- Search loads the full collection, which is suitable for this small demo. The maximum-rent filter currently treats a negative budget as no matches rather than displaying a validation message.
+
+## Development and AI assistance
+
+I configured MongoDB Atlas, resolved the database authentication issue and ran the seed script. I used Claude for development guidance. ChatGPT generated the initial implementation and helped with debugging, UI refinements, image fallbacks, validation tests and documentation. It also applied the animation and sample-listing updates through a GitHub pull request and ran the desktop browser checks described above.
