@@ -75,9 +75,11 @@ Run the smoke test in a second terminal against your own demo database. It creat
 ## My contributions
 
 - **Frontend and UI/UX:** I helped shape the browsing experience by keeping the Mocha colour palette and suggesting smoother transitions and subtle hover effects for property cards.
+- **React components and state management:** My AI-assisted frontend development focused on understanding reusable React components, state management, and how search and filter interactions update the interface.
 - **Property selection:** I proposed adding more photo-based listings so visitors could compare a wider range of PGs, hostels and flats. The demo grew from five listings to eleven.
 - **Database setup and debugging:** I configured MongoDB Atlas, resolved a database authentication issue and worked around a PowerShell script restriction by running `npm.cmd run seed`.
 - **Manual testing:** I checked that the initial five listings appeared in the local app and verified that the seed script completed successfully after the update.
+- **Version control and deployment:** I set up the GitHub repository, committed and pushed the project, configured environment variables, and deployed the application on Vercel.
 
 ## AI assistance
 
