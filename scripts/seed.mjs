@@ -10,6 +10,12 @@ const samples = [
   ['Pine & Brick','Jakhan','Flat',14500,['Kitchen','Balcony'],true,photo('photo-1600607687939-ce8a6c25118c')],
   ['Valley Rooms','Clement Town','PG',7000,['Wi-Fi','Parking'],false,photo('photo-1522708323590-d24dbb6b0267')],
   ['Little Loft','Dalanwala','Flat',12000,['Kitchen','Water supply'],true,photo('photo-1600210492486-724fe5c67fb0')],
+  ['Oak Terrace','Sahastradhara Road','Flat',16500,['Balcony','Parking','Kitchen'],true,photo('photo-1600607687920-4e2a09cf159d')],
+  ['Sunlit Studio','Ballupur','Flat',11000,['Kitchen','Wi-Fi'],true,photo('photo-1560448204-e02f11c3d0e2')],
+  ['Maple House','Karanpur','PG',8500,['Meals','Wi-Fi','Laundry'],true,photo('photo-1566665797739-1674de7a421a')],
+  ['The Reading Room','Bidholi','Hostel',6000,['Study room','Wi-Fi'],true,photo('photo-1505693416388-ac5ce068fe85')],
+  ['Willow Stay','Patel Nagar','Hostel',6500,['Meals','Lockers'],true,photo('photo-1590490360182-c33d57733427')],
+  ['Hillside Residence','Mussoorie Road','PG',9500,['Wi-Fi','Housekeeping','Parking'],true,photo('photo-1616486338812-3dadae4b4ace')],
 ];
 try {
   const collection = client.db('find_my_home').collection('properties');

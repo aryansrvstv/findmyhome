@@ -21,3 +21,44 @@ body{font-family:Arial,Helvetica,sans-serif}.brand{font-family:Georgia,serif;fon
 .actions{display:flex;flex-wrap:wrap;gap:10px}.actions button{margin:0;padding:8px 4px}
 .filters input,.filters select{min-height:46px}.filters .outline{min-height:46px}
 @media(max-width:480px){.nav{gap:12px}.nav nav{width:100%;justify-content:space-between}.heroart{height:250px}.photo.large{aspect-ratio:4/3}.ownergrid form{padding:18px}.intro-top{flex-wrap:wrap}}
+
+/* Mocha motion: keep the layout stable and leave reduced-motion users at rest. */
+@keyframes mocha-enter {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes mocha-photo {
+  from { scale: 1.035; }
+  to { scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > div, .detail > h1, .detailgrid, .ownergrid, .listings .card {
+    animation: mocha-enter .48s cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  .hero .heroart, .detailgrid { animation-delay: 80ms; }
+  .detailgrid .photo img { animation: mocha-photo .75s ease-out; }
+  .listings .card {
+    transition: transform .32s ease, box-shadow .32s ease;
+  }
+  .cardbody .row svg, .button svg { transition: transform .28s ease; }
+  .card:is(:hover,:focus-visible) .row svg, .nav .button:hover svg {
+    transform: translate(3px,-3px);
+  }
+  .hero .button:hover svg { transform: translate(3px,3px); }
+  .card:focus-visible img { transform: scale(1.045); }
+  .button:active, .card:active { transform: scale(.99); }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 30%) {
+    .listings .card {
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+      animation-duration: auto;
+      animation-fill-mode: both;
+    }
+    .listings .card:focus-within {
+      animation: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, .card:hover .photo img, .button:hover { transform: none; }
+}
