@@ -76,7 +76,8 @@ Run the smoke test in a second terminal against your own demo database. It creat
 
 - **Frontend and UI/UX:** I helped shape the browsing experience by keeping the Mocha colour palette and suggesting smoother transitions and subtle hover effects for property cards.
 - **Property selection:** I proposed adding more photo-based listings so visitors could compare a wider range of PGs, hostels and flats. The demo grew from five listings to eleven.
-- **Database setup:** I configured MongoDB Atlas, resolved the database authentication issue and ran the seed script.
+- **Database setup and debugging:** I configured MongoDB Atlas, resolved a database authentication issue and worked around a PowerShell script restriction by running `npm.cmd run seed`.
+- **Manual testing:** I checked that the initial five listings appeared in the local app and verified that the seed script completed successfully after the update.
 
 ## AI assistance
 
